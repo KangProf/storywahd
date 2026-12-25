@@ -106,13 +106,16 @@ class MainActivity : ComponentActivity() {
             settings.allowContentAccess = true
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
 
-            // Desktop-style browser UA is used to request the WhatsApp Web desktop layout.
-            // WhatsApp may still reject embedded WebViews or change this behavior at any time.
-            val defaultUa = WebSettings.getDefaultUserAgent(this@MainActivity)
-            settings.userAgentString = defaultUa.replace(
-                Regex("""; wv\).*?Version/[\d.]+ Chrome/"""),
-                "; Chrome/"
-            ).replace(" Mobile Safari/", " Safari/")
+            // Request the desktop WhatsApp Web site, not the Android/mobile site.
+            // This does not guarantee WhatsApp will accept an embedded WebView.
+            settings.userAgentString =
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " +
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            settings.useWideViewPort = true
+            settings.loadWithOverviewMode = true
+            settings.setSupportZoom(true)
+            settings.builtInZoomControls = true
+            settings.displayZoomControls = false
 
             CookieManager.getInstance().setAcceptCookie(true)
             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
